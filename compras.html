@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RetroShop 2000</title>
+
+
+  /////////////////////////////////////////////////////////////////////////////////
+
+ 
+    /////////////////////////////////////////////////////////////////////////////////
+
+</head>
+<body>
+
+  <header>
+    <h1>🛒 Mercado Online Extreme</h1>
+    <p>gaste seu dinheiro :D</p>
+  </header>
+  /////////////////////////////////////////////////////////////////////////////////
+  //produtos selecionar
+  <div class="container">
+
+    <div class="produto">
+      <div>
+        <h2>Produto 1</h2>
+        <span>R$ 29,90</span>
+      </div>
+      <input type="checkbox" class="produtoCheck" value="29.90">
+    </div>
+
+    <div class="produto">
+      <div>
+        <h2>Produto 2</h2>
+        <span>R$ 34,00</span>
+      </div>
+      <input type="checkbox" class="produtoCheck" value="34.00">
+    </div>
+
+    <div class="produto">
+      <div>
+        <h2>Produto 3</h2>
+        <span>R$ 110,00</span>
+      </div>
+      <input type="checkbox" class="produtoCheck" value="110.00">
+    </div>
+
+    <div class="produto">
+      <div>
+        <h2>Produto 4</h2>
+        <span>R$ 18,75</span>
+      </div>
+      <input type="checkbox" class="produtoCheck" value="18.75">
+    </div>
+    /////////////////////////////////////////////////////////////////////////////////
+
+    //sistema da compra
+    <div class="resumo">
+      <h2>Resumo da Compra</h2>
+
+      <p><strong>Desconto:</strong> 10% OFF na primeira compra</p>
+
+      <div class="parcelamento">
+        <label><strong>Parcelamento:</strong></label>
+        <select id="parcelas">
+          <option value="1">1x sem juros</option>
+          <option value="2">2x sem juros</option>
+          <option value="3">3x sem juros</option>
+          <option value="4">4x sem juros</option>
+          <option value="5">5x sem juros</option>
+          <option value="6">6x sem juros</option>
+          <option value="7">7x sem juros</option>
+          <option value="8">8x sem juros</option>
+          <option value="9">9x sem juros</option>
+          <option value="10">10x sem juros</option>
+        </select>
+      </div>
+
+      <button onclick="calcularTotal()">
+        Finalizar Compra
+      </button>
+
+      <div class="resultado" id="resultado">
+        Nenhuma compra realizada ainda.
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026 Mercado Online Extreme
+  </footer>
+
+  <script>
+    function calcularTotal() {
+      const produtos = document.querySelectorAll('.produtoCheck');
+      const parcelas = document.getElementById('parcelas').value;
+
+      let total = 0;
+
+      produtos.forEach(produto => {
+        if (produto.checked) {
+          total += parseFloat(produto.value);
+        }
+      });
+
+      let desconto = total * 0.10;
+      let totalComDesconto = total - desconto;
+      let valorParcela = totalComDesconto / parcelas;
+
+      document.getElementById('resultado').innerHTML = `
+        <p><strong>Total dos produtos:</strong> R$ ${total.toFixed(2)}</p>
+        <p><strong>Desconto aplicado (10%):</strong> - R$ ${desconto.toFixed(2)}</p>
+        <p><strong>Total final:</strong> R$ ${totalComDesconto.toFixed(2)}</p>
+        <p><strong>Parcelamento:</strong> ${parcelas}x de R$ ${valorParcela.toFixed(2)} sem juros</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
